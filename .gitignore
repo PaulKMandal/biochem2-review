@@ -1,0 +1,8 @@
+# personal study progress written by server.py
+progress/
+# raw Moodle exports contain personal info; only the extracted questions are committed
+resources/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
