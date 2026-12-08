@@ -72,6 +72,7 @@ docs/                     the website (served by GitHub Pages from main → /doc
   img/                    question images
 server.py                 local server, Python standard library only; saves progress/progress.json
 tools/extract_questions.py  rebuilds docs/data/questions.js from saved Moodle review pages
+tools/verify_answers.py     checks every answer against the saved HTML pages and PDFs
 Start-Windows.bat  Start-Mac.command  start-linux.sh
 ```
 
@@ -81,8 +82,14 @@ Regenerate the questions from saved Moodle "Attempt review" pages (Save Page As 
 python3 tools/extract_questions.py path/to/folder-with-the-saved-pages
 ```
 
-The correct answers are taken from Moodle's "The correct answer is" text, not from what was
-picked in the attempt. The saved pages themselves are not committed because they contain
-personal account details.
+The correct answers are copied word for word from Moodle's "The correct answer is" text, not
+from what was picked in the attempt. To confirm every answer still matches both the saved HTML
+pages and the PDFs (needs `pdftotext`):
+
+```
+python3 tools/verify_answers.py path/to/folder-with-the-saved-pages-and-pdfs
+```
+
+The saved pages themselves are not committed because they contain personal account details.
 
 Server options: `python3 server.py --port 8123 --no-browser`.
